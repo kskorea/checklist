@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KABELSCHLEPP 현장 기입용 체크리스트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            background-color: white;
+            color: black;
+            font-size: 9pt; /* 폰트 사이즈 축소 */
+            line-height: 1.2;
+        }
+
+        /* 인쇄 설정 */
+        @media print {
+            @page {
+                size: A4;
+                margin: 5mm 10mm; /* 상하 5mm, 좌우 10mm */
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            /* 브라우저 기본 헤더/푸터 숨김 시도 (브라우저 설정에 따라 다름) */
+        }
+
+        /* 공통 스타일 */
+        .section-title {
+            font-weight: 700;
+            font-size: 10pt;
+            border-bottom: 2px solid #dc2626; /* Kabelschlepp Red */
+            padding-bottom: 1px;
+            margin-bottom: 4px;
+            margin-top: 8px;
+        }
+        
+        .field-label {
+            font-weight: 600;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            font-size: 8.5pt;
+            margin-bottom: 1px;
+        }
+
+        .field-input {
+            border-bottom: 1px solid #9ca3af;
+            height: 20px; /* 입력란 높이 축소 */
+            width: 100%;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .check-box {
+            width: 10px;
+            height: 10px;
+            border: 1px solid #000;
+            display: inline-block;
+        }
+
+        .icon-img {
+            height: 14px; /* 아이콘 크기 축소 */
+            width: auto;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        /* 그리드 간격 조정 */
+        .compact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 20px; /* 상하 간격 축소 */
+        }
+
+        .full-row {
+            grid-column: span 2;
+        }
+        
+        /* 테이블형 레이아웃 헬퍼 */
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+    </style>
+</head>
+<body class="p-4 max-w-[210mm] mx-auto bg-white">
+
+    <!-- 상단 헤더 -->
+    <div class="flex justify-between items-end border-b-2 border-gray-800 pb-2 mb-2">
+        <div>
+            <h1 class="text-xl font-bold text-gray-900 leading-tight">KABELSCHLEPP 현장 체크리스트</h1>
+            <p class="text-[8pt] text-gray-500">현장 실측 및 사양 확인용 (수기 작성)</p>
+        </div>
+        <div class="text-right text-[9pt]">
+            <div class="mb-1"><span class="font-bold">점검일자:</span> ____________. ______. ______.</div>
+            <div><span class="font-bold">작성자:</span> __________________________ (인)</div>
+        </div>
+    </div>
+
+    <!-- 1. 기본 정보 -->
+    <div class="mb-3">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <span class="field-label">설비명 / 라인명</span>
+                <div class="field-input"></div>
+            </div>
+            <div>
+                <span class="field-label">기존 모델명 (확인 가능한 경우)</span>
+                <div class="field-input"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 치수 정보 -->
+    <div class="section-title">1. 치수 및 외형 정보 (Dimensions)</div>
+    <div class="compact-grid">
+        <!-- 내폭 -->
+        <div>
+            <div class="field-label">
+                내폭 (Bi) 
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_Inner-width.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 외폭 -->
+        <div>
+            <div class="field-label">
+                외폭 (Ba)
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_Outer-width.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 내측 높이 -->
+        <div>
+            <div class="field-label">
+                내측 높이 (hi)
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_Inner-height.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 외측 높이 -->
+        <div>
+            <div class="field-label">
+                외측 높이 (ha)
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_Outer-height.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 곡률 반경 -->
+        <div>
+            <div class="field-label">
+                곡률 반경 (KR)
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_bending-radius.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+            <p class="text-[7pt] text-gray-500 mt-0.5">* 모를 경우 우측 전체 높이 측정</p>
+        </div>
+        <!-- 전체 높이 -->
+        <div>
+            <div class="field-label">
+                전체 높이 (H) - 설치상태
+                <img src="https://onlineengineer.de/img/groups_info/group_info_einbaumasse.png" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 피치 -->
+        <div>
+            <div class="field-label">
+                피치 (P) - 핀 간 거리
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_pitch.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 크로스바 배열 -->
+        <div>
+            <div class="field-label">크로스바 배열 (Stay Arrangement)</div>
+            <div class="checkbox-group mt-1">
+                <div class="checkbox-item">
+                    <span class="check-box"></span> 
+                    <span class="text-[8pt]">매 링크 (Fully)</span>
+                    <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_stay-arrangement-every-chain-link.svg" class="icon-img">
+                </div>
+                <div class="checkbox-item">
+                    <span class="check-box"></span> 
+                    <span class="text-[8pt]">2링크 (Std)</span>
+                    <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_stay-arrangement-2nd-chain-link.svg" class="icon-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 운전 조건 -->
+    <div class="section-title">2. 운전 조건 (Operating Data)</div>
+    <div class="compact-grid">
+        <!-- 이동 거리 -->
+        <div>
+            <div class="field-label">
+                이동 거리 (Stroke, Ls)
+                <img src="https://onlineengineer.de/img/bloecke_info/desc_img/lslv_freitragend.jpg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 체인 길이 -->
+        <div>
+            <div class="field-label">
+                체인 길이 (Lk, 브라켓 제외)
+                <img src="https://onlineengineer.de/img/bloecke_info/info_lk.png" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">mm</span>
+            </div>
+        </div>
+        <!-- 이동 속도 -->
+        <div>
+            <div class="field-label">
+                이동 속도
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_travel-velocity.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">m/s</span>
+            </div>
+        </div>
+        <!-- 링크 수 -->
+        <div>
+            <div class="field-label">링크 수 (Links)</div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">EA</span>
+            </div>
+        </div>
+        <!-- 환경 -->
+        <div class="full-row">
+            <div class="field-label">설치 환경 및 특이사항 (체크)</div>
+            <div class="checkbox-group mt-1">
+                <div class="checkbox-item"><span class="check-box"></span> <span class="text-[8pt]">금속 칩(Chip) 발생</span></div>
+                <div class="checkbox-item"><span class="check-box"></span> <span class="text-[8pt]">고온 (60℃ 이상)</span></div>
+                <div class="checkbox-item"><span class="check-box"></span> <span class="text-[8pt]">STS(SUS) 재질 필요</span></div>
+                <div class="checkbox-item"><span class="check-box"></span> <span class="text-[8pt]">글라이딩 적용</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 케이블 및 호스 사양 -->
+    <div class="section-title">3. 케이블 및 호스 사양 (Payload)</div>
+    <div class="compact-grid">
+        <div>
+            <div class="field-label">
+                케이블 총 중량
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_additional-load.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">kg/m</span>
+            </div>
+        </div>
+        <div>
+            <div class="field-label">
+                호스 총 중량
+                <img src="https://tsubaki-kabelschlepp.com/typo3conf/ext/tkg17/Resources/Public/Images/Pictographs/picto_additional-load.svg" class="icon-img">
+            </div>
+            <div class="flex items-end">
+                <div class="field-input"></div> <span class="ml-1 text-[8pt]">kg/m</span>
+            </div>
+        </div>
+        <div class="full-row">
+            <div class="field-label">케이블 외경 (Ø, mm) - 여러 개 기입 가능</div>
+            <div class="field-input"></div>
+        </div>
+        <div class="full-row">
+            <div class="field-label">호스 외경 (Ø, mm) - 여러 개 기입 가능</div>
+            <div class="field-input"></div>
+        </div>
+    </div>
+
+    <!-- 5. 구조 및 옵션 -->
+    <div class="section-title">4. 구조 및 옵션 (Design & Options)</div>
+    
+    <!-- 크로스바 종류 -->
+    <div class="mb-2">
+        <div class="field-label mb-1">크로스바(Stay) 종류 선택</div>
+        <div class="grid grid-cols-4 gap-2 text-[8pt]">
+            <div class="border border-gray-400 p-1 rounded flex flex-col items-center justify-center text-center">
+                <span class="check-box mb-1"></span>
+                <span class="font-bold">RS (얇은 바)</span>
+                <img src="https://tsubaki-kabelschlepp.com/uploads/_processed_/a/b/csm_s_sx1250-rs-2_stay-variants_5f38df9e16.png" class="h-6 mt-1 object-contain">
+            </div>
+            <div class="border border-gray-400 p-1 rounded flex flex-col items-center justify-center text-center">
+                <span class="check-box mb-1"></span>
+                <span class="font-bold">RM (넓은 바)</span>
+                <img src="https://tsubaki-kabelschlepp.com/uploads/_processed_/9/1/csm_s_sx1250-rm_stay-variants_503a158e8d.png" class="h-6 mt-1 object-contain">
+            </div>
+            <div class="border border-gray-400 p-1 rounded flex flex-col items-center justify-center text-center">
+                <span class="check-box mb-1"></span>
+                <span class="font-bold">LG (홀 가공)</span>
+                <img src="https://tsubaki-kabelschlepp.com/uploads/_processed_/d/9/csm_s_sx1250-lg_stay-variants_01_7dc192b5b2.png" class="h-6 mt-1 object-contain">
+            </div>
+            <div class="border border-gray-400 p-1 rounded flex flex-col items-center justify-center text-center">
+                <span class="check-box mb-1"></span>
+                <span class="font-bold">기타</span>
+                <div class="mt-2 text-gray-400 text-[7pt]">직접 기입</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LG 홀 상세 -->
+    <div class="mb-2">
+        <div class="field-label">
+            LG 홀 스테이 가공 치수 (이동단 기준 좌측부터 기입)
+            <img src="https://tsubaki-kabelschlepp.com/uploads/tx_tkg17pim/assets/images/cable-carriers/steel-line/s-sx-series/s-sx1250/s-sx1250-lg/us/s_sx1250_s_sx1250-lg_cross-section.svg" class="icon-img">
+        </div>
+        <div class="field-input mt-1"></div>
+        <div class="text-[7pt] text-gray-500 mt-0.5">예: 15, 20, 15, 10 (mm)</div>
+    </div>
+
+    <!-- 브라켓 및 커버 -->
+    <div class="grid grid-cols-2 gap-4 mb-2">
+        <div>
+            <div class="field-label">
+                브라켓 방향 (End Connectors)
+                <img src="https://onlineengineer.de/img/groups_info/preview/preview_group_info_connection_element.png" class="icon-img">
+            </div>
+            <div class="text-[8pt] mt-1 space-y-1">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold w-10">고정단:</span>
+                    <span class="check-box"></span> FA(외측)
+                    <span class="check-box"></span> FI(내측)
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold w-10">이동단:</span>
+                    <span class="check-box"></span> MA(외측)
+                    <span class="check-box"></span> MI(내측)
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="field-label">커버 형태 (Cover Type)</div>
+            <div class="text-[8pt] mt-1 space-y-1">
+                <div class="checkbox-item h-6">
+                    <span class="check-box"></span> 오픈형 (일반 사다리꼴)
+                </div>
+                <div class="checkbox-item h-6">
+                    <span class="check-box"></span> 
+                    밀폐형 (튜브/커버)
+                    <img src="https://tsubaki-kabelschlepp.com/uploads/_processed_/8/2/csm_s_sx-series_s_sx-tubes_b74b99c51f.png" class="icon-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. 메모 -->
+    <div class="section-title">5. 기타 메모 / 스케치 (Memo)</div>
+    <div class="border border-gray-400 rounded h-24 w-full"></div> <!-- 높이 h-24 (약 6rem)로 축소 -->
+
+    <!-- 인쇄 버튼 (화면에서만 보임) -->
+    <div class="fixed bottom-5 right-5 no-print">
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-lg flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            인쇄하기
+        </button>
+    </div>
+
+</body>
+</html>
